@@ -446,6 +446,103 @@ func (x *LogoutRequest) GetRefreshToken() string {
 	return ""
 }
 
+//GetProfile
+type GetProfileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProfileRequest) Reset() {
+	*x = GetProfileRequest{}
+	mi := &file_user_v1_user_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProfileRequest) ProtoMessage() {}
+
+func (x *GetProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProfileRequest.ProtoReflect.Descriptor instead.
+func (*GetProfileRequest) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{7}
+}
+
+type GetProfileResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
+	Login         string                 `protobuf:"bytes,3,opt,name=login,proto3" json:"login,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProfileResponse) Reset() {
+	*x = GetProfileResponse{}
+	mi := &file_user_v1_user_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProfileResponse) ProtoMessage() {}
+
+func (x *GetProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProfileResponse.ProtoReflect.Descriptor instead.
+func (*GetProfileResponse) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetProfileResponse) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *GetProfileResponse) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *GetProfileResponse) GetLogin() string {
+	if x != nil {
+		return x.Login
+	}
+	return ""
+}
+
 var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
@@ -480,12 +577,19 @@ const file_user_v1_user_proto_rawDesc = "" +
 	"\x12refresh_expires_in\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10refreshExpiresIn\"@\n" +
 	"\rLogoutRequest\x12/\n" +
 	"\rrefresh_token\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\frefreshToken2\xfe\x01\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\frefreshToken\"\x13\n" +
+	"\x11GetProfileRequest\"Y\n" +
+	"\x12GetProfileResponse\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12\x14\n" +
+	"\x05login\x18\x03 \x01(\tR\x05login2\xc5\x02\n" +
 	"\vUserService\x12?\n" +
 	"\bRegister\x12\x18.user.v1.RegisterRequest\x1a\x19.user.v1.RegisterResponse\x126\n" +
 	"\x05Login\x12\x15.user.v1.LoginRequest\x1a\x16.user.v1.LoginResponse\x12<\n" +
 	"\aRefresh\x12\x17.user.v1.RefreshRequest\x1a\x18.user.v1.RefreshResponse\x128\n" +
-	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x16.google.protobuf.EmptyB$Z\"contracts/generated/user/v1;userv1b\x06proto3"
+	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x16.google.protobuf.Empty\x12E\n" +
+	"\n" +
+	"GetProfile\x12\x1a.user.v1.GetProfileRequest\x1a\x1b.user.v1.GetProfileResponseB$Z\"contracts/generated/user/v1;userv1b\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once
@@ -499,28 +603,32 @@ func file_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_user_v1_user_proto_rawDescData
 }
 
-var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_user_v1_user_proto_goTypes = []any{
-	(*RegisterRequest)(nil),  // 0: user.v1.RegisterRequest
-	(*RegisterResponse)(nil), // 1: user.v1.RegisterResponse
-	(*LoginRequest)(nil),     // 2: user.v1.LoginRequest
-	(*LoginResponse)(nil),    // 3: user.v1.LoginResponse
-	(*RefreshRequest)(nil),   // 4: user.v1.RefreshRequest
-	(*RefreshResponse)(nil),  // 5: user.v1.RefreshResponse
-	(*LogoutRequest)(nil),    // 6: user.v1.LogoutRequest
-	(*emptypb.Empty)(nil),    // 7: google.protobuf.Empty
+	(*RegisterRequest)(nil),    // 0: user.v1.RegisterRequest
+	(*RegisterResponse)(nil),   // 1: user.v1.RegisterResponse
+	(*LoginRequest)(nil),       // 2: user.v1.LoginRequest
+	(*LoginResponse)(nil),      // 3: user.v1.LoginResponse
+	(*RefreshRequest)(nil),     // 4: user.v1.RefreshRequest
+	(*RefreshResponse)(nil),    // 5: user.v1.RefreshResponse
+	(*LogoutRequest)(nil),      // 6: user.v1.LogoutRequest
+	(*GetProfileRequest)(nil),  // 7: user.v1.GetProfileRequest
+	(*GetProfileResponse)(nil), // 8: user.v1.GetProfileResponse
+	(*emptypb.Empty)(nil),      // 9: google.protobuf.Empty
 }
 var file_user_v1_user_proto_depIdxs = []int32{
 	0, // 0: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
 	2, // 1: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
 	4, // 2: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
 	6, // 3: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
-	1, // 4: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
-	3, // 5: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
-	5, // 6: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
-	7, // 7: user.v1.UserService.Logout:output_type -> google.protobuf.Empty
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	7, // 4: user.v1.UserService.GetProfile:input_type -> user.v1.GetProfileRequest
+	1, // 5: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
+	3, // 6: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
+	5, // 7: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
+	9, // 8: user.v1.UserService.Logout:output_type -> google.protobuf.Empty
+	8, // 9: user.v1.UserService.GetProfile:output_type -> user.v1.GetProfileResponse
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -537,7 +645,7 @@ func file_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_v1_user_proto_rawDesc), len(file_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

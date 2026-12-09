@@ -24,6 +24,7 @@ type Server struct {
 	login    inbound.Login
 	refresh  inbound.Refresh
 	logout   inbound.Logout
+	profile  inbound.ProfileGetter
 	logger   *zap.Logger
 }
 
@@ -32,6 +33,7 @@ func NewServer(
 	login inbound.Login,
 	refresh inbound.Refresh,
 	logout inbound.Logout,
+	profile inbound.ProfileGetter,
 	logger *zap.Logger,
 ) *Server {
 	return &Server{
@@ -39,6 +41,7 @@ func NewServer(
 		login:    login,
 		refresh:  refresh,
 		logout:   logout,
+		profile:  profile,
 		logger:   logger,
 	}
 }
@@ -59,10 +62,6 @@ func (s *Server) Register(ctx context.Context, req *userv1.RegisterRequest) (*us
 }
 
 func (s *Server) Login(ctx context.Context, req *userv1.LoginRequest) (*userv1.LoginResponse, error) {
-	//input := dto.LoginInput{
-	//	Identifier: req.LoginOrEmail,
-	//	Password:   req.Password,
-	//}
 	input := toLoginInput(req)
 
 	output, err := s.login.Login(ctx, input)
@@ -74,12 +73,6 @@ func (s *Server) Login(ctx context.Context, req *userv1.LoginRequest) (*userv1.L
 		return nil, status.Error(codes.Internal, "internal error")
 	}
 
-	// return &userv1.LoginResponse{
-	// 	AccessToken:      output.AccessToken,
-	// 	RefreshToken:     output.RefreshToken,
-	// 	AccessExpiresIn:  int64(output.AccessExpiresIn.Seconds()),
-	// 	RefreshExpiresIn: int64(output.RefreshExpiresIn.Seconds()),
-	// }, nil
 
 	return toLoginResponse(output), nil
 }
@@ -113,4 +106,22 @@ func (s *Server) Logout(ctx context.Context, req *userv1.LogoutRequest) (*emptyp
 	}
 
 	return &emptypb.Empty{}, nil
+}
+
+func (s *Server) GetProfile(ctx context.Context, _ *userv1.GetProfileRequest) (*userv1.GetProfileResponse, error) {
+	userID, ok := UserIDFromContext(ctx)
+	if !ok {
+		// сюда можно попасть только если интерсептор не положил userID — это баг сервера, а не клиента
+		return nil, status.Error(codes.Internal, "internal error")
+	}
+
+	out, err := s.profile.GetProfile(ctx, userID)
+	if err != nil {
+		if errors.Is(err, corerrors.ErrUserNotFound) {
+			return nil, status.Error(codes.NotFound, "user not found")
+		}
+		return nil, status.Error(codes.Internal, "internal error")
+	}
+
+	return toGetProfileResponse(out), nil
 }

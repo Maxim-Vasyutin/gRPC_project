@@ -57,3 +57,11 @@ func toRefreshResponse(output dto.RefreshOutput) *userv1.RefreshResponse {
 		RefreshExpiresIn: int64(output.RefreshExpiresIn.Seconds()),
 	}
 }
+
+func toGetProfileResponse(out dto.ProfileOutput) *userv1.GetProfileResponse {
+	return &userv1.GetProfileResponse{
+		UserId: out.UserID,
+		Email:  out.Email,
+		Login:  out.Login,
+	}
+}

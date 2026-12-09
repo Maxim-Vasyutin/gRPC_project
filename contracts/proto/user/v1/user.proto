@@ -12,6 +12,7 @@ service UserService {
   rpc Login(LoginRequest) returns (LoginResponse);
   rpc Refresh(RefreshRequest) returns (RefreshResponse);
   rpc Logout(LogoutRequest) returns (google.protobuf.Empty);
+  rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
 }
 
 //Register
@@ -65,7 +66,6 @@ message LoginResponse {
   int64 access_expires_in = 3 [(buf.validate.field).int64.gt = 0];
   int64 refresh_expires_in = 4 [(buf.validate.field).int64.gt = 0];
 }
-
 //
 
 //Refresh
@@ -83,6 +83,7 @@ message RefreshResponse {
   int64 access_expires_in = 3 [(buf.validate.field).int64.gt = 0];
   int64 refresh_expires_in = 4 [(buf.validate.field).int64.gt = 0];
 }
+//
 
 //Logout
 message LogoutRequest {
@@ -91,4 +92,12 @@ message LogoutRequest {
     (buf.validate.field).string.min_len = 16,
     (buf.validate.field).string.max_len = 128
   ];
+}
+
+//GetProfile
+message GetProfileRequest {}
+message GetProfileResponse {
+  string user_id = 1 ;
+  string email = 2 ;
+  string login = 3 ;
 }

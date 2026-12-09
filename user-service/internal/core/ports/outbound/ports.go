@@ -21,6 +21,11 @@ type LoginUserRepository interface {
 	GetByEmail(ctx context.Context, email string) (domain.User, error)
 }
 
+type ProfileUserRepository interface {
+	//Взять пользователя по ID
+	GetByID(ctx context.Context, id string) (domain.User, error)
+}
+
 type PasswordHasher interface {
 	//Хэширование пароля
 	Hash(password string) (string, error)

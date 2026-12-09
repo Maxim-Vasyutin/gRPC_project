@@ -6,11 +6,14 @@ import (
 	"fmt"
 	"user-service/internal/core/corerrors"
 	"user-service/internal/core/domain"
+	"user-service/internal/core/ports/outbound"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+var _ outbound.ProfileUserRepository = (*PostgresUserRepository)(nil)
 
 type PostgresUserRepository struct {
 	pool *pgxpool.Pool
@@ -103,6 +106,30 @@ func (r PostgresUserRepository) GetByLogin(ctx context.Context, login string) (d
 	}
 	if err != nil {
 		return domain.User{}, err
+	}
+	return user, nil
+}
+
+func (r PostgresUserRepository) GetByID(ctx context.Context, id string) (domain.User, error) {
+	query := `
+	SELECT id, email, login, password_hash
+	FROM users
+	WHERE id = $1
+	`
+
+	var user domain.User
+
+	err := r.pool.QueryRow(ctx, query, id).Scan(
+		&user.ID,
+		&user.Email,
+		&user.Login,
+		&user.PasswordHash,
+	)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return domain.User{}, corerrors.ErrUserNotFound
+	}
+	if err != nil {
+		return domain.User{}, fmt.Errorf("query user by id: %w", err)
 	}
 	return user, nil
 }
