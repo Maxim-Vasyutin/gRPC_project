@@ -13,8 +13,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-var _ outbound.ProfileUserRepository = (*PostgresUserRepository)(nil)
-
 type PostgresUserRepository struct {
 	pool *pgxpool.Pool
 }
@@ -110,6 +108,8 @@ func (r PostgresUserRepository) GetByLogin(ctx context.Context, login string) (d
 	return user, nil
 }
 
+var _ outbound.ProfileUserRepository = (*PostgresUserRepository)(nil)
+
 func (r PostgresUserRepository) GetByID(ctx context.Context, id string) (domain.User, error) {
 	query := `
 	SELECT id, email, login, password_hash
@@ -132,4 +132,23 @@ func (r PostgresUserRepository) GetByID(ctx context.Context, id string) (domain.
 		return domain.User{}, fmt.Errorf("query user by id: %w", err)
 	}
 	return user, nil
+}
+
+var _ outbound.PasswordUserRepository = (*PostgresUserRepository)(nil)
+
+func (r PostgresUserRepository) UpdatePassword(ctx context.Context, id string, passwordHash string) error {
+	query := `
+	UPDATE users
+	SET password_hash = $2
+	WHERE id = $1
+	`
+
+	tag, err := r.pool.Exec(ctx, query, id, passwordHash)
+	if err != nil {
+		return fmt.Errorf("update user password: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return corerrors.ErrUserNotFound
+	}
+	return nil
 }

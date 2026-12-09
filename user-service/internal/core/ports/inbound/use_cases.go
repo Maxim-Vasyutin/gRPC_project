@@ -23,9 +23,13 @@ type Logout interface {
 }
 
 type Authenticator interface {
-	Authenticate(ctx context.Context,  accessToken  string) (userID string, err error)
+	Authenticate(ctx context.Context, accessToken string) (userID string, err error)
 }
 
 type ProfileGetter interface {
 	GetProfile(ctx context.Context, userID string) (dto.ProfileOutput, error)
+}
+
+type PasswordChanger interface {
+	ChangePassword(ctx context.Context, input dto.ChangePasswordInput) error
 }

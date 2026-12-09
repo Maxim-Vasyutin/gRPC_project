@@ -30,6 +30,7 @@ func Run(logger *zap.Logger) {
 				fx.As(new(outbound.RegisterUserRepository)),
 				fx.As(new(outbound.LoginUserRepository)),
 				fx.As(new(outbound.ProfileUserRepository)),
+				fx.As(new(outbound.PasswordUserRepository)),
 			),
 			fx.Annotate(
 				postgres.NewPostgresSessionRepository,
@@ -55,6 +56,7 @@ func Run(logger *zap.Logger) {
 			application.NewLogoutUseCase,
 			application.NewAuthenticateUseCase,
 			application.NewGetProfileUseCase,
+			application.NewChangePasswordUseCase,
 		),
 		fx.Invoke(
 			registerServer,

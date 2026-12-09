@@ -543,6 +543,96 @@ func (x *GetProfileResponse) GetLogin() string {
 	return ""
 }
 
+////Change
+//Password
+type ChangePasswordRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	CurrentPassword string                 `protobuf:"bytes,1,opt,name=current_password,json=currentPassword,proto3" json:"current_password,omitempty"`
+	NewPassword     string                 `protobuf:"bytes,2,opt,name=new_password,json=newPassword,proto3" json:"new_password,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ChangePasswordRequest) Reset() {
+	*x = ChangePasswordRequest{}
+	mi := &file_user_v1_user_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangePasswordRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangePasswordRequest) ProtoMessage() {}
+
+func (x *ChangePasswordRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangePasswordRequest.ProtoReflect.Descriptor instead.
+func (*ChangePasswordRequest) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ChangePasswordRequest) GetCurrentPassword() string {
+	if x != nil {
+		return x.CurrentPassword
+	}
+	return ""
+}
+
+func (x *ChangePasswordRequest) GetNewPassword() string {
+	if x != nil {
+		return x.NewPassword
+	}
+	return ""
+}
+
+type ChangePasswordResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChangePasswordResponse) Reset() {
+	*x = ChangePasswordResponse{}
+	mi := &file_user_v1_user_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangePasswordResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangePasswordResponse) ProtoMessage() {}
+
+func (x *ChangePasswordResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangePasswordResponse.ProtoReflect.Descriptor instead.
+func (*ChangePasswordResponse) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{10}
+}
+
 var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
@@ -582,14 +672,19 @@ const file_user_v1_user_proto_rawDesc = "" +
 	"\x12GetProfileResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x14\n" +
-	"\x05login\x18\x03 \x01(\tR\x05login2\xc5\x02\n" +
+	"\x05login\x18\x03 \x01(\tR\x05login\"{\n" +
+	"\x15ChangePasswordRequest\x124\n" +
+	"\x10current_password\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x0fcurrentPassword\x12,\n" +
+	"\fnew_password\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\b\x18@R\vnewPassword\"\x18\n" +
+	"\x16ChangePasswordResponse2\x98\x03\n" +
 	"\vUserService\x12?\n" +
 	"\bRegister\x12\x18.user.v1.RegisterRequest\x1a\x19.user.v1.RegisterResponse\x126\n" +
 	"\x05Login\x12\x15.user.v1.LoginRequest\x1a\x16.user.v1.LoginResponse\x12<\n" +
 	"\aRefresh\x12\x17.user.v1.RefreshRequest\x1a\x18.user.v1.RefreshResponse\x128\n" +
 	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x16.google.protobuf.Empty\x12E\n" +
 	"\n" +
-	"GetProfile\x12\x1a.user.v1.GetProfileRequest\x1a\x1b.user.v1.GetProfileResponseB$Z\"contracts/generated/user/v1;userv1b\x06proto3"
+	"GetProfile\x12\x1a.user.v1.GetProfileRequest\x1a\x1b.user.v1.GetProfileResponse\x12Q\n" +
+	"\x0eChangePassword\x12\x1e.user.v1.ChangePasswordRequest\x1a\x1f.user.v1.ChangePasswordResponseB$Z\"contracts/generated/user/v1;userv1b\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once
@@ -603,35 +698,39 @@ func file_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_user_v1_user_proto_rawDescData
 }
 
-var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_user_v1_user_proto_goTypes = []any{
-	(*RegisterRequest)(nil),    // 0: user.v1.RegisterRequest
-	(*RegisterResponse)(nil),   // 1: user.v1.RegisterResponse
-	(*LoginRequest)(nil),       // 2: user.v1.LoginRequest
-	(*LoginResponse)(nil),      // 3: user.v1.LoginResponse
-	(*RefreshRequest)(nil),     // 4: user.v1.RefreshRequest
-	(*RefreshResponse)(nil),    // 5: user.v1.RefreshResponse
-	(*LogoutRequest)(nil),      // 6: user.v1.LogoutRequest
-	(*GetProfileRequest)(nil),  // 7: user.v1.GetProfileRequest
-	(*GetProfileResponse)(nil), // 8: user.v1.GetProfileResponse
-	(*emptypb.Empty)(nil),      // 9: google.protobuf.Empty
+	(*RegisterRequest)(nil),        // 0: user.v1.RegisterRequest
+	(*RegisterResponse)(nil),       // 1: user.v1.RegisterResponse
+	(*LoginRequest)(nil),           // 2: user.v1.LoginRequest
+	(*LoginResponse)(nil),          // 3: user.v1.LoginResponse
+	(*RefreshRequest)(nil),         // 4: user.v1.RefreshRequest
+	(*RefreshResponse)(nil),        // 5: user.v1.RefreshResponse
+	(*LogoutRequest)(nil),          // 6: user.v1.LogoutRequest
+	(*GetProfileRequest)(nil),      // 7: user.v1.GetProfileRequest
+	(*GetProfileResponse)(nil),     // 8: user.v1.GetProfileResponse
+	(*ChangePasswordRequest)(nil),  // 9: user.v1.ChangePasswordRequest
+	(*ChangePasswordResponse)(nil), // 10: user.v1.ChangePasswordResponse
+	(*emptypb.Empty)(nil),          // 11: google.protobuf.Empty
 }
 var file_user_v1_user_proto_depIdxs = []int32{
-	0, // 0: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
-	2, // 1: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
-	4, // 2: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
-	6, // 3: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
-	7, // 4: user.v1.UserService.GetProfile:input_type -> user.v1.GetProfileRequest
-	1, // 5: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
-	3, // 6: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
-	5, // 7: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
-	9, // 8: user.v1.UserService.Logout:output_type -> google.protobuf.Empty
-	8, // 9: user.v1.UserService.GetProfile:output_type -> user.v1.GetProfileResponse
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
+	2,  // 1: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
+	4,  // 2: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
+	6,  // 3: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
+	7,  // 4: user.v1.UserService.GetProfile:input_type -> user.v1.GetProfileRequest
+	9,  // 5: user.v1.UserService.ChangePassword:input_type -> user.v1.ChangePasswordRequest
+	1,  // 6: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
+	3,  // 7: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
+	5,  // 8: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
+	11, // 9: user.v1.UserService.Logout:output_type -> google.protobuf.Empty
+	8,  // 10: user.v1.UserService.GetProfile:output_type -> user.v1.GetProfileResponse
+	10, // 11: user.v1.UserService.ChangePassword:output_type -> user.v1.ChangePasswordResponse
+	6,  // [6:12] is the sub-list for method output_type
+	0,  // [0:6] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_user_v1_user_proto_init() }
@@ -645,7 +744,7 @@ func file_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_v1_user_proto_rawDesc), len(file_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

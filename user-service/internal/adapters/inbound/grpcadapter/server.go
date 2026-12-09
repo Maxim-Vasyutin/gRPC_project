@@ -20,12 +20,13 @@ var _ userv1.UserServiceServer = (*Server)(nil)
 
 type Server struct {
 	userv1.UnimplementedUserServiceServer
-	register inbound.Register
-	login    inbound.Login
-	refresh  inbound.Refresh
-	logout   inbound.Logout
-	profile  inbound.ProfileGetter
-	logger   *zap.Logger
+	register       inbound.Register
+	login          inbound.Login
+	refresh        inbound.Refresh
+	logout         inbound.Logout
+	profile        inbound.ProfileGetter
+	passwordChange inbound.PasswordChanger
+	logger         *zap.Logger
 }
 
 func NewServer(
@@ -34,15 +35,17 @@ func NewServer(
 	refresh inbound.Refresh,
 	logout inbound.Logout,
 	profile inbound.ProfileGetter,
+	passwordChange inbound.PasswordChanger,
 	logger *zap.Logger,
 ) *Server {
 	return &Server{
-		register: register,
-		login:    login,
-		refresh:  refresh,
-		logout:   logout,
-		profile:  profile,
-		logger:   logger,
+		register:       register,
+		login:          login,
+		refresh:        refresh,
+		logout:         logout,
+		profile:        profile,
+		passwordChange: passwordChange,
+		logger:         logger,
 	}
 }
 
@@ -72,7 +75,6 @@ func (s *Server) Login(ctx context.Context, req *userv1.LoginRequest) (*userv1.L
 		s.logger.Error("login failed", zap.Error(err))
 		return nil, status.Error(codes.Internal, "internal error")
 	}
-
 
 	return toLoginResponse(output), nil
 }
@@ -124,4 +126,24 @@ func (s *Server) GetProfile(ctx context.Context, _ *userv1.GetProfileRequest) (*
 	}
 
 	return toGetProfileResponse(out), nil
+}
+
+func (s *Server) ChangePassword(ctx context.Context, req *userv1.ChangePasswordRequest) (*userv1.ChangePasswordResponse, error) {
+	userID, ok := UserIDFromContext(ctx)
+	if !ok {
+		return nil, status.Error(codes.Internal, "internal error")
+	}
+
+	err := s.passwordChange.ChangePassword(ctx, toChangePasswordInput(req, userID))
+	if err != nil {
+		if errors.Is(err, corerrors.ErrInvalidCredentials) {
+			return nil, status.Error(codes.InvalidArgument, "current password is incorrect")
+		}
+		if errors.Is(err, corerrors.ErrUserNotFound) {
+			return nil, status.Error(codes.NotFound, "user not found")
+		}
+		return nil, status.Error(codes.Internal, "internal error")
+	}
+
+	return &userv1.ChangePasswordResponse{}, nil
 }

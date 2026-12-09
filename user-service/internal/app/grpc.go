@@ -23,7 +23,8 @@ func newGRPCServer(
 	refresh *application.RefreshUseCase,
 	logout *application.LogoutUseCase,
 	auth *application.AuthenticateUseCase,
-	getprofile *application.GetProfileUseCase,
+	getProfile *application.GetProfileUseCase,
+	changePassword *application.ChangePasswordUseCase,
 	logger *zap.Logger) (*grpc.Server, error) {
 	v, err := protovalidate.New()
 	if err != nil {
@@ -48,7 +49,8 @@ func newGRPCServer(
 			login,
 			refresh,
 			logout,
-			getprofile,
+			getProfile,
+			changePassword,
 			logger,
 		),
 	)

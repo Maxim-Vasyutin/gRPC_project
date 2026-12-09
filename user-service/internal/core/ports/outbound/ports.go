@@ -33,6 +33,11 @@ type PasswordHasher interface {
 	Verify(password, hash string) error
 }
 
+type PasswordUserRepository interface {
+	GetByID(ctx context.Context, id string) (domain.User, error)
+	UpdatePassword(ctx context.Context, id string, passwordHash string) error
+}
+
 type IDGenerator interface {
 	//Генерация ID нового пользователя
 	NewID() string

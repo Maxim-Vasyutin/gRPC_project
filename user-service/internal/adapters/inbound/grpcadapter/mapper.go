@@ -65,3 +65,11 @@ func toGetProfileResponse(out dto.ProfileOutput) *userv1.GetProfileResponse {
 		Login:  out.Login,
 	}
 }
+
+func toChangePasswordInput(req *userv1.ChangePasswordRequest, userID string) dto.ChangePasswordInput {
+	return dto.ChangePasswordInput{
+		UserID:          userID,
+		CurrentPassword: req.CurrentPassword,
+		NewPassword:     req.NewPassword,
+	}
+}
