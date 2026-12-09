@@ -22,6 +22,7 @@ func newGRPCServer(
 	login *application.LoginUseCase,
 	refresh *application.RefreshUseCase,
 	logout *application.LogoutUseCase,
+	auth *application.AuthenticateUseCase,
 	logger *zap.Logger) (*grpc.Server, error) {
 	v, err := protovalidate.New()
 	if err != nil {
@@ -31,6 +32,7 @@ func newGRPCServer(
 	grpcServer := grpc.NewServer(
 		grpc.ChainUnaryInterceptor(
 			grpcadapter.RecoveryInterceptor(logger),
+			grpcadapter.AuthInterceptor(auth),
 			grpcadapter.ValidationInterceptor(v),
 		),
 	)

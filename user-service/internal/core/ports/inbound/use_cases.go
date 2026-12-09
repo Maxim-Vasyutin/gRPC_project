@@ -21,3 +21,7 @@ type Refresh interface {
 type Logout interface {
 	Logout(context.Context, dto.LogoutInput) error
 }
+
+type Authenticator interface {
+	Authenticate(ctx context.Context,  accessToken  string) (userID string, err error)
+}

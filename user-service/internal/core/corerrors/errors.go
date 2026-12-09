@@ -8,3 +8,5 @@ var ErrUserNotFound = errors.New("user not found")
 
 // Сессия (refresh-токен) не найдена: истекла, отозвана или никогда не существовала.
 var ErrSessionNotFound = errors.New("session not found")
+
+var ErrUnauthenticated = errors.New("unauthenticated")

@@ -25,6 +25,8 @@ import (
 // Проверка при компиляции: JWTIssuer подходит к порту TokenIssuer.
 var _ outbound.TokenIssuer = (*JWTIssuer)(nil)
 
+var _ outbound.TokenVerifier = (*JWTIssuer)(nil)
+
 type JWTIssuer struct {
 	secret    []byte
 	accessTTL time.Duration
@@ -62,6 +64,24 @@ func (jt *JWTIssuer) Issue(userID string) (dto.TokenPair, error) {
 	}
 
 	return dto.TokenPair{AccessToken: access, RefreshToken: refresh, AccessTTL: jt.accessTTL}, nil
+}
+
+func (jt *JWTIssuer) Verify(accessToken string) (string, error) {
+	claims := &jwt.RegisteredClaims{}
+
+	_, err := jwt.ParseWithClaims(
+		accessToken,
+		claims,
+		func(t *jwt.Token) (any, error) {
+			return jt.secret, nil
+		},
+		jwt.WithValidMethods([]string{jwt.SigningMethodHS256.Alg()}),
+	)
+	if err != nil {
+		return "", fmt.Errorf("parse access token: %w", err)
+	}
+
+	return claims.Subject, nil
 }
 
 // newRefreshToken: 32 случайных байта из crypto/rand, превращённые в строку.

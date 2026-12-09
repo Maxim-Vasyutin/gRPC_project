@@ -38,6 +38,10 @@ type TokenIssuer interface {
 	Issue(userID string) (dto.TokenPair, error)
 }
 
+type TokenVerifier interface {
+	Verify(accessToken string) (userID string, err error) 
+}
+
 type SessionRepository interface {
 	//Сохранение сессию
 	Store(ctx context.Context, session domain.Session) error

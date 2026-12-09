@@ -32,33 +32,27 @@ func Run(logger *zap.Logger) {
 			),
 			fx.Annotate(
 				postgres.NewPostgresSessionRepository,
-				fx.As(
-					new(outbound.SessionRepository),
-				),
+				fx.As(new(outbound.SessionRepository)),
 			),
 			fx.Annotate(
 				newPasswordHasher,
-				fx.As(
-					new(outbound.PasswordHasher),
-				),
+				fx.As(new(outbound.PasswordHasher)),
 			),
 			fx.Annotate(
 				newTokenIssuer,
-				fx.As(
-					new(outbound.TokenIssuer),
-				),
+				fx.As(new(outbound.TokenIssuer)),
+				fx.As(new(outbound.TokenVerifier)),
 			),
 			fx.Annotate(
 				newIDGenerator,
-				fx.As(
-					new(outbound.IDGenerator),
-				),
+				fx.As(new(outbound.IDGenerator)),
 			),
 			newSessionIssuer,
+			newRefreshUseCase,
 			application.NewRegisterUseCase,
 			application.NewLoginUseCase,
-			newRefreshUseCase,
 			application.NewLogoutUseCase,
+			application.NewAuthenticateUseCase,
 		),
 		fx.Invoke(
 			registerServer,
