@@ -1,1 +1,0 @@
-cd contracts && buf generate

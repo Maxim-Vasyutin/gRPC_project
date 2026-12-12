@@ -2,6 +2,7 @@ package grpcadapter
 
 import (
 	"context"
+	"runtime/debug"
 
 	"buf.build/go/protovalidate"
 	"go.uber.org/zap"
@@ -34,7 +35,8 @@ func RecoveryInterceptor(logger *zap.Logger) grpc.UnaryServerInterceptor {
 	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
 		defer func() {
 			if r := recover(); r != nil {
-				logger.Error("panic recovered", zap.Any("panic", r))
+				logger.Error("panic recovered", zap.Any("panic", r),
+				zap.String("Stak", string(debug.Stack())))
 
 				err = status.Error(codes.Internal, "internal error")
 			}
